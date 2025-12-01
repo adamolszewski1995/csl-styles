@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US">
+  <info>
+    <title>Polymer Custom Style</title>
+    <id>https://csl.mendeley.com/styles/573420551/polymer-custom-style-2</id>
+    <link href="http://www.zotero.org/styles/polymer-custom-style" rel="self"/>
+    <author>
+      <name>Custom</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="chemistry"/>
+    <updated>2025-12-01T17:01:14+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with="." name-as-sort-order="all" delimiter=", "/>
+      <label form="short" prefix=" "/>
+      <substitute>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="container-title">
+    <text variable="container-title" font-style="italic"/>
+  </macro>
+  <macro name="issued">
+    <date variable="issued">
+      <date-part name="year" font-weight="bold"/>
+    </date>
+  </macro>
+  <macro name="volume">
+    <text variable="volume" font-style="italic"/>
+  </macro>
+  <macro name="pages">
+    <text variable="page"/>
+  </macro>
+  <macro name="doi">
+    <text variable="DOI" prefix="https://doi.org/"/>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+  <bibliography entry-spacing="1" line-spacing="1" delimiter=", ">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]">
+      <text variable="citation-number" suffix="] "/>
+      <choose>
+        <if type="book chapter" match="any">
+          <group delimiter=", ">
+            <text macro="author"/>
+            <text variable="title" quotes="true"/>
+            <group delimiter=", ">
+              <names variable="editor" prefix="(" suffix=")">
+                <name initialize-with="." delimiter=", "/>
+              </names>
+            </group>
+            <text variable="container-title" quotes="true"/>
+            <group delimiter=", ">
+              <text variable="publisher"/>
+              <text variable="publisher-place"/>
+              <date variable="issued">
+                <date-part name="year"/>
+              </date>
+            </group>
+            <text variable="page" prefix="p. "/>
+          </group>
+        </if>
+        <else>
+          <group delimiter=", ">
+            <text macro="author"/>
+            <text macro="container-title" suffix=" "/>
+            <text macro="issued"/>
+            <text macro="volume"/>
+            <text macro="pages"/>
+            <text macro="doi"/>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
